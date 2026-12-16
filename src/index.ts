@@ -5,9 +5,11 @@ import { createPaths, defaultRoot, type Paths } from "./fs/paths.js";
 import { StateStore } from "./fs/state.js";
 import { runInit } from "./commands/init.js";
 import { runManifest } from "./commands/manifest.js";
-import { runPlanned } from "./commands/planned.js";
 import { runStatus } from "./commands/status.js";
 import { runVerify } from "./commands/verify.js";
+import { runExport } from "./commands/export.js";
+import { runCoverage } from "./commands/coverage.js";
+import { runCompact } from "./commands/compact.js";
 import { runWorks } from "./pipeline/discoverWorks.js";
 import { runEnrich } from "./commands/enrich.js";
 
@@ -122,15 +124,42 @@ program
     });
   });
 
-for (const cmd of ["export", "coverage", "compact"]) {
-  program
-    .command(cmd)
-    .description(`(planned) ${cmd}`)
-    .action(() => {
-      const { paths, store } = setup();
-      runPlanned(paths, store, cmd);
+program
+  .command("export")
+  .description("export CSV/XLSX tables from JSONL state (Phase 7)")
+  .option("--format <formats>", "comma-separated: csv, xlsx", "csv")
+  .option("--out <dir>", "output root (default: ./out)")
+  .option("--no-bom", "omit UTF-8 BOM from CSV files")
+  .action(async (opts) => {
+    const { paths, store } = setup();
+    withLock(store, async () => {
+      await runExport(paths, store, {
+        format: opts.format,
+        out: opts.out,
+        bom: opts.bom !== false,
+      });
     });
-}
+  });
+
+program
+  .command("coverage")
+  .description("write per-work coverage report to out/csv/coverage.csv (Phase 7)")
+  .action(() => {
+    const { paths, store } = setup();
+    withLock(store, async () => {
+      runCoverage(paths, store);
+    });
+  });
+
+program
+  .command("compact")
+  .description("compact JSONL state (dedupe + sort, archive keep 2) (Phase 8)")
+  .action(() => {
+    const { paths, store } = setup();
+    withLock(store, async () => {
+      runCompact(paths);
+    });
+  });
 
 program
   .command("status")

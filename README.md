@@ -42,9 +42,9 @@ CSV / XLSX: works, mentions (per mention!), counts, coverage
 | 2 | author → works discovery (ORCID + Scopus, DOI merge) | ✅ |
 | 3–4 | PlumX counts + mention evidence | ✅ verified live |
 | 5–6 | Altmetric + Dimensions enrichment | ✅ code+tests done; live run pending keys |
-| 7–8 | CSV/XLSX export, coverage report, scheduler, compaction | planned |
+| 7–8 | CSV/XLSX export, coverage report, compaction | ✅ |
 
-70 tests (no network needed). Spec with acceptance criteria: [docs/spec/build-spec.md](docs/spec/build-spec.md).
+81 tests (no network needed). Spec with acceptance criteria: [docs/spec/build-spec.md](docs/spec/build-spec.md).
 
 ## Quick start
 
