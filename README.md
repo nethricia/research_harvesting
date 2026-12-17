@@ -56,6 +56,9 @@ npm run harvest -- verify
 npm run harvest -- works
 npm run harvest -- enrich --provider plumx
 npm run harvest -- status
+npm run harvest -- export                # CSV/XLSX analysis files → out/
+npm run harvest -- coverage              # per-work coverage report
+npm run harvest -- compact               # dedupe + sort JSONL state
 ```
 
 Pilot cohort: 19 Universitas Padjadjaran researchers (World's Top 2% Scientists 2026).
